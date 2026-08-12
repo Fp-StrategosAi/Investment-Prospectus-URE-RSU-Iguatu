@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URE RSU Iguatu · Centro-Sul do Ceará — Painel Estratégico | Strategos AI Consulting</title>
+<style>
+:root{
+  --navy:#0F1A2C; --navy-2:#152540;
+  --gold:#C9A861; --green:#8FBF9F; --green-d:#2E6B4A; --red:#C97A6A; --sand:#C08A55; --blue:#8FB8D6;
+  --cream:#F8F5EE; --slate:#93A0B4; --line:rgba(248,245,238,.12);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--navy);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(248,245,238,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(248,245,238,.028) 1px,transparent 1px);
+  background-size:84px 84px}
+body::after{content:"";position:fixed;right:-280px;top:-140px;width:800px;height:800px;border-radius:50%;
+  pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(201,168,97,.10),transparent 62%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.16}
+h2{font-size:clamp(25px,2.9vw,36px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:8px}
+p{color:rgba(248,245,238,.8)}
+b,strong{color:var(--cream);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.lead{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,21px);color:rgba(248,245,238,.72);
+  line-height:1.55;max-width:70ch;margin-top:14px}
+.rule{width:56px;height:2px;background:var(--gold);margin:16px 0 26px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.muted{color:var(--slate);font-size:13.5px;line-height:1.6}
+
+header.bar{position:sticky;top:0;z-index:50;background:rgba(15,26,44,.93);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.mark{width:26px;height:26px;position:relative;flex-shrink:0}
+.mark i{position:absolute;background:var(--cream);display:block}
+.mark .a{left:0;top:0;width:19px;height:6px}
+.mark .b{left:7px;top:10px;width:12px;height:6px}
+.mark .c{left:0;top:20px;width:19px;height:6px}
+.mark .d{right:0;top:0;width:5px;height:5px;background:var(--gold)}
+.brandname{font-family:var(--serif);font-size:19px;letter-spacing:.24em}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--slate);text-decoration:none;font-size:12.5px;padding:7px 11px;border-radius:3px;
+  white-space:nowrap;transition:.18s}
+nav a:hover,nav a.on{color:var(--cream);background:rgba(248,245,238,.07)}
+nav a.on{box-shadow:inset 0 -2px 0 var(--gold)}
+
+.hero{padding:74px 0 68px;border-top:none}
+.hero h1{font-size:clamp(30px,4.2vw,52px);margin:16px 0 0;max-width:16ch}
+.hero h1 .g{color:var(--gold)}
+.heroGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.bigstat{border:1px solid var(--red);background:linear-gradient(180deg,rgba(201,122,106,.13),transparent);padding:26px}
+.bigstat .v{font-family:var(--serif);font-size:50px;line-height:1;color:var(--cream)}
+.bigstat .l{font-size:10.5px;letter-spacing:.22em;color:var(--red);font-weight:700;margin:10px 0 8px}
+.bigstat .d{font-size:13.5px;color:var(--slate);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid var(--line);padding:8px 14px;font-size:12.5px;color:rgba(248,245,238,.82);
+  border-radius:99px;background:rgba(248,245,238,.04)}
+.chip b{color:var(--gold)}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);background:rgba(248,245,238,.035);padding:22px}
+.card h4{font-size:15.5px;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.card h4 .dot{width:7px;height:7px;background:var(--gold);flex-shrink:0}
+.card h4 .dot.g{background:var(--green)}
+.card h4 .dot.r{background:var(--red)}
+.card p{font-size:14px;color:rgba(248,245,238,.72)}
+.card .k{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1;margin-bottom:6px}
+.card.acc{border-color:var(--gold)}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th{text-align:left;font-size:10.5px;letter-spacing:.15em;color:var(--gold);font-weight:700;
+  padding:10px 14px;border-bottom:1px solid var(--gold);text-transform:uppercase}
+td{padding:11px 14px;border-bottom:1px solid var(--line);color:rgba(248,245,238,.78);vertical-align:top}
+td:first-child{color:var(--cream);font-weight:600}
+tbody tr:hover td{background:rgba(248,245,238,.04)}
+td .win{color:var(--green);font-weight:600}
+
+/* comparador URE vs aterro */
+.cmpBar{display:flex;height:46px;width:100%;overflow:hidden;border-radius:3px;margin-top:10px}
+.cmpBar div{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
+  transition:width .6s cubic-bezier(.4,0,.2,1);white-space:nowrap;overflow:hidden}
+.cmpWrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.cmpCol{border:1px solid var(--line);padding:24px;background:rgba(248,245,238,.03)}
+.cmpCol.win{border-color:var(--green-d);background:rgba(143,191,159,.08)}
+.cmpCol h4{font-size:16px;margin-bottom:4px}
+.cmpCol .sub{font-size:12px;color:var(--slate);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.cmpCol.win .sub{color:var(--green)}
+.cmpRow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line);font-size:13.5px}
+.cmpRow:last-child{border-bottom:none}
+.cmpRow span:first-child{color:var(--slate)}
+
+/* simulador */
+.sim{display:grid;grid-template-columns:330px 1fr;gap:34px;margin-top:34px;align-items:start}
+.panel{border:1px solid var(--line);background:rgba(248,245,238,.04);padding:24px;position:sticky;top:82px}
+.ctrl{margin-bottom:22px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;
+  color:var(--slate);margin-bottom:9px;gap:10px}
+.ctrl label b{font-family:var(--serif);font-size:20px;color:var(--gold);font-weight:400;white-space:nowrap}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--line);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--gold);
+  border-radius:50%;cursor:pointer;border:3px solid var(--navy);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--gold);border-radius:50%;
+  cursor:pointer;border:3px solid var(--navy);box-shadow:0 0 0 1px var(--gold)}
+.scen{display:flex;gap:6px;margin-bottom:22px}
+.scen button{flex:1;background:transparent;border:1px solid var(--line);color:var(--slate);
+  padding:9px 4px;font-size:11.5px;cursor:pointer;font-family:inherit;transition:.18s}
+.scen button:hover{color:var(--cream);border-color:rgba(248,245,238,.3)}
+.scen button.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.toggle span{font-size:13px;color:rgba(248,245,238,.82)}
+.sw{width:46px;height:24px;border-radius:99px;background:rgba(248,245,238,.14);position:relative;
+  cursor:pointer;border:none;transition:.2s;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:var(--cream);transition:.2s}
+.sw[aria-pressed=true]{background:var(--green-d)}
+.sw[aria-pressed=true]::after{left:25px}
+.out{display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{border:1px solid var(--line);padding:18px;background:rgba(248,245,238,.03)}
+.kpi .v{font-family:var(--serif);font-size:29px;line-height:1.05;color:var(--cream)}
+.kpi .v small{font-size:15px;color:var(--slate)}
+.kpi .l{font-size:10px;letter-spacing:.17em;color:var(--gold);font-weight:700;margin-top:8px}
+.block{border:1px solid var(--line);padding:22px;background:rgba(248,245,238,.03)}
+.block h4{font-size:13px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.stack{display:flex;height:34px;width:100%;overflow:hidden;border-radius:2px}
+.stack div{transition:width .5s cubic-bezier(.4,0,.2,1)}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-top:16px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:9px;justify-content:space-between;
+  border-bottom:1px dotted var(--line);padding-bottom:6px}
+.legend .nm{display:flex;align-items:center;gap:9px;color:rgba(248,245,238,.8)}
+.legend i{width:10px;height:10px;display:block;flex-shrink:0}
+.legend .val{font-family:var(--serif);color:var(--cream);font-size:16px}
+.flowrow{display:flex;align-items:center;gap:14px;margin-bottom:11px}
+.flowrow .nm{width:200px;font-size:13.5px;color:rgba(248,245,238,.82);flex-shrink:0}
+.flowbar{flex:1;height:20px;background:rgba(248,245,238,.05);position:relative;overflow:hidden}
+.flowbar i{position:absolute;left:0;top:0;bottom:0;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.flowrow .qt{width:122px;text-align:right;font-family:var(--serif);font-size:16px;color:var(--cream);flex-shrink:0}
+.disclaim{font-size:12px;color:var(--slate);line-height:1.6;border-left:2px solid var(--gold);padding-left:14px}
+
+/* seletor de municípios */
+.selWrap{display:grid;grid-template-columns:1fr 320px;gap:28px;margin-top:30px;align-items:start}
+.munGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.munBtn{border:1px solid var(--line);background:rgba(248,245,238,.04);color:var(--cream);padding:14px;
+  cursor:pointer;font-family:inherit;text-align:left;transition:.18s;display:block;width:100%}
+.munBtn:hover{border-color:var(--gold)}
+.munBtn.on{border-color:var(--gold);background:rgba(201,168,97,.16)}
+.munBtn.fixed{border-color:var(--green-d);background:rgba(143,191,159,.14);cursor:default}
+.munBtn .nm{font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.munBtn .nm em{font-style:normal;font-size:11px;color:var(--slate)}
+.munBtn.on .nm em{color:var(--gold)}
+.munBtn .dt{font-size:12px;color:var(--slate);margin-top:5px}
+.selSum{border:1px solid var(--gold);padding:24px;background:linear-gradient(180deg,rgba(201,168,97,.09),transparent);
+  position:sticky;top:82px}
+.selSum .big{font-family:var(--serif);font-size:42px;line-height:1;color:var(--cream)}
+.selSum .lbl{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:8px 0 16px}
+.selSum .row{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.selSum .row:last-child{border-bottom:none}
+.selSum .row span:first-child{color:var(--slate)}
+.status{margin-top:16px;padding:12px 14px;font-size:13px;line-height:1.5;border-left:2px solid var(--gold)}
+.presets{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.presets button{flex:1 1 100px;background:transparent;border:1px solid var(--line);color:var(--slate);
+  padding:8px 4px;font-size:11.5px;cursor:pointer;font-family:inherit;transition:.18s}
+.presets button:hover{color:var(--cream);border-color:rgba(248,245,238,.3)}
+
+.tl{display:grid;grid-template-columns:repeat(6,1fr);margin-top:40px;position:relative}
+.tl::before{content:"";position:absolute;top:13px;left:8%;right:8%;height:1px;background:var(--line)}
+.tlItem{text-align:center;padding:0 8px;position:relative}
+.tlItem .pt{width:27px;height:27px;border-radius:50%;border:1px solid var(--gold);background:var(--navy);
+  margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:14px;color:var(--gold);position:relative;z-index:2}
+.tlItem b{display:block;font-size:13.5px;margin-bottom:4px}
+.tlItem span{font-size:12px;color:var(--slate);line-height:1.5;display:block}
+
+details{border:1px solid var(--line);margin-bottom:10px;background:rgba(248,245,238,.03)}
+summary{padding:15px 20px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:400;flex-shrink:0}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;font-size:14px}
+
+footer{background:var(--navy-2);border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-index:1}
+.fgrid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
+.fname{font-family:var(--serif);font-size:24px}
+.frole{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin:6px 0 12px}
+.fcontact{font-size:14px;color:rgba(248,245,238,.78);line-height:1.8}
+.fnote{font-size:12px;color:var(--slate);text-align:right;line-height:1.7;max-width:340px}
+
+@media (max-width:980px){
+  .heroGrid,.sim,.g4,.g3,.g2,.cmpWrap,.selWrap{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .munGrid{grid-template-columns:repeat(2,1fr)}
+  .panel,.selSum{position:static}
+  .tl{grid-template-columns:1fr;gap:20px}
+  .tl::before{display:none}
+  .tlItem{text-align:left;display:grid;grid-template-columns:40px 1fr;gap:12px}
+  .tlItem .pt{margin:0}
+  .legend{grid-template-columns:1fr}
+  .flowrow .nm{width:130px;font-size:12.5px}
+  .flowrow .qt{width:98px;font-size:14px}
+  section{padding:58px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;color:#111}nav,.panel{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
+      <span class="brandname">STRATEGOS</span>
+    </div>
+    <nav id="nav">
+      <a href="#municipio">Iguatu</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#comparativo">URE vs. Aterro</a>
+      <a href="#arranjos">Arranjos</a>
+      <a href="#area">Área expandida</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#rota">Rota</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="heroGrid">
+      <div>
+        <div class="eyebrow">Dossiê de inteligência estratégica · Aplicação territorial</div>
+        <h1>URE RSU Iguatu<br><span class="g">Centro-Sul do Ceará</span></h1>
+        <p class="lead">Iguatu está a poucos meses de decidir o destino do seu resíduo pelas próximas
+        três décadas. Este dossiê defende que essa decisão <b>não seja um aterro</b> — e mostra, número a
+        número, por quê.</p>
+        <div class="chips">
+          <span class="chip"><b>102.588</b> habitantes (IBGE 2025)</span>
+          <span class="chip"><b>~340 t/dia</b> na área expandida</span>
+          <span class="chip"><b>R$ 0</b> de aporte municipal</span>
+          <span class="chip"><b>&lt;5%</b> de rejeito</span>
+        </div>
+      </div>
+      <div class="bigstat">
+        <div class="v">~4%</div>
+        <div class="l">DE RECUPERAÇÃO NO MODELO DE ATERRO</div>
+        <div class="d">Uma unidade de triagem de 16 t/dia sobre 400 t/dia de entrada. Os outros 96%
+        seguem para a célula. Não é crítica ao projeto — é a natureza do modelo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MUNICÍPIO ===== -->
+<section id="municipio">
+  <div class="wrap">
+    <div class="eyebrow">01 · O município</div>
+    <div class="rule"></div>
+    <h2>O polo do Centro-Sul</h2>
+    <p class="lead">Cidade-polo de uma região de quase meio milhão de pessoas. Quem resolve resíduos em
+    Iguatu não resolve um município — resolve uma sub-região inteira.</p>
+
+    <div class="grid g4" style="margin-top:34px">
+      <div class="card"><div class="k">102.588</div><h4>Habitantes</h4>
+        <p>Estimativa IBGE 2025 — entre as nove cidades do Ceará acima de cem mil moradores.</p></div>
+      <div class="card"><div class="k">R$ 2,34 bi</div><h4>PIB (2023)</h4>
+        <p>10º maior do estado, com serviços majoritários e indústria moveleira e calçadista.</p></div>
+      <div class="card"><div class="k">~436 mil</div><h4>Habitantes na região</h4>
+        <p>Alcance regional apontado pelos estudos de viabilidade da destinação em licenciamento.</p></div>
+      <div class="card acc"><div class="k">7</div><h4>Municípios no CORRAJ</h4>
+        <p>Consórcio Regional de Resíduos Sólidos do Alto Jaguaribe, com Iguatu como polo.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">A matriz produtiva que compra o que a usina produz</h3>
+    <table>
+      <thead><tr><th>Vetor econômico local</th><th>O que absorve da usina</th></tr></thead>
+      <tbody>
+        <tr><td>Indústria moveleira e calçadista</td><td>Energia elétrica, CSR, polímeros reciclados e briquete</td></tr>
+        <tr><td>Cerâmica vermelha, olarias e panificação regional</td><td>Briquete e CSR em substituição à lenha</td></tr>
+        <tr><td>Agropecuária e agricultura irrigada do Vale do Salgado</td><td>Composto, biochar e fertilizante organomineral</td></tr>
+        <tr><td>Obras públicas de Iguatu e da região</td><td>Pavers, meio-fio, tubos, postes e mobiliário urbano</td></tr>
+        <tr><td>Complexo regional de saúde</td><td>Tratamento de RSS pela rota de pirólise</td></tr>
+        <tr><td>Instituições de ensino superior e técnico</td><td>P&amp;D, MRV, capacitação e mão de obra qualificada</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">Fontes: IBGE (PIB 2023 e estimativa populacional 2025),
+    Anuário do Ceará, IPECE, Prefeitura Municipal de Iguatu. Elaboração Strategos.</p>
+  </div>
+</section>
+
+<!-- ===== DIAGNÓSTICO ===== -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="eyebrow">02 · Diagnóstico</div>
+    <div class="rule"></div>
+    <h2>Um passivo de trinta anos,<br>um consórcio e um projeto em curso</h2>
+    <p class="lead">Três fatos definem o momento de Iguatu — e é no intervalo entre eles que a decisão
+    sobre valorização ainda pode ser tomada.</p>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card"><h4><span class="dot r"></span>O passivo — lixão da CE-282</h4>
+        <p>Há cerca de trinta anos, a 5 km do centro, na saída para Icó. Recebe da ordem de 60 t/dia e
+        registra episódios recorrentes de fumaça por autocombustão que atingem as vilas Cajazeiras, Itans,
+        Moura e Neuma, com degradação de área e do lençol freático.</p></div>
+      <div class="card"><h4><span class="dot"></span>A organização — CORRAJ</h4>
+        <p>Consórcio Regional de Resíduos Sólidos do Alto Jaguaribe: Iguatu, Acopiara, Catarina, Cariús,
+        Quixelô, Jucás e Saboeiro. Iguatu também conduziu projeto-piloto de coleta seletiva no bairro
+        Cajazeiras, o mais afetado pelo lixão.</p></div>
+      <div class="card"><h4><span class="dot g"></span>O projeto em curso</h4>
+        <p>Empreendimento privado de aterro no Sítio Sinapaúba, a ~12 km da cidade: até 400 t/dia, triagem
+        de 16 t/dia e unidade de RSS de 6 t/dia. EIA/RIMA em audiência pública (out./2024) e projeto
+        aprovado pelo Coema (fev./2025), com alcance de até 16 municípios.</p></div>
+    </div>
+
+    <div class="card acc" style="margin-top:26px">
+      <h4><span class="dot"></span>A postura deste dossiê</h4>
+      <p>Este material defende, com fundamentação técnica e econômica, que <b>Iguatu não precisa construir
+      um aterro sanitário regional</b> — precisa de uma unidade de valorização, que resolve o mesmo problema
+      legal com resultado incomparavelmente superior e sem investimento público.</p>
+      <p>A crítica é <b>ao modelo de disposição como categoria técnica</b>, e não a qualquer empreendedor
+      ou projeto específico. Aterrar 96% da massa era a melhor tecnologia disponível quando a PNRS foi
+      escrita, em 2010. Não é mais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARATIVO ===== -->
+<section id="comparativo">
+  <div class="wrap">
+    <div class="eyebrow">03 · Eficiência e eficácia</div>
+    <div class="rule"></div>
+    <h2>URE RSU vs. Aterro</h2>
+    <p class="lead">Eficácia é entregar o resultado pretendido. Eficiência é entregá-lo com o melhor uso
+    dos recursos. As duas rotas resolvem o mesmo problema legal — com resultados de ordens de grandeza
+    diferentes.</p>
+
+    <div class="block" style="margin-top:30px">
+      <h4>Destino de cada 100 toneladas que entram no portão</h4>
+      <p class="muted" style="margin-bottom:6px">Rota de aterro sanitário</p>
+      <div class="cmpBar">
+        <div style="width:6%;background:var(--green)">6%</div>
+        <div style="width:94%;background:rgba(248,245,238,.16);color:var(--slate)">94% enterrado</div>
+      </div>
+      <p class="muted" style="margin:18px 0 6px">Rota URE RSU</p>
+      <div class="cmpBar">
+        <div style="width:95%;background:var(--green)">95% valorizado</div>
+        <div style="width:5%;background:rgba(248,245,238,.16)"></div>
+      </div>
+      <p class="muted" style="margin-top:14px">Faixas de referência. A recuperação material típica de um
+      aterro com unidade de triagem associada situa-se na ordem de 4% a 8% da massa recebida.</p>
+    </div>
+
+    <div class="cmpWrap">
+      <div class="cmpCol">
+        <div class="sub">Rota convencional</div>
+        <h4>Aterro sanitário</h4>
+        <div style="margin-top:16px">
+          <div class="cmpRow"><span>Massa desviada</span><b>4% a 8%</b></div>
+          <div class="cmpRow"><span>Energia</span><b>Biogás de maciço, captação parcial</b></div>
+          <div class="cmpRow"><span>Produtos</span><b>Recicláveis triados</b></div>
+          <div class="cmpRow"><span>Empregos / 100 t/dia</span><b>4 a 8 diretos</b></div>
+          <div class="cmpRow"><span>Vida útil</span><b>Finita — exige nova célula</b></div>
+          <div class="cmpRow"><span>Passivo pós-encerramento</span><b>Décadas de monitoramento</b></div>
+          <div class="cmpRow"><span>Resolve o lixão já enterrado?</span><b>Não previsto</b></div>
+        </div>
+      </div>
+      <div class="cmpCol win">
+        <div class="sub">Modelo Strategos</div>
+        <h4>URE RSU</h4>
+        <div style="margin-top:16px">
+          <div class="cmpRow"><span>Massa desviada</span><b>Mais de 95%</b></div>
+          <div class="cmpRow"><span>Energia</span><b>Biogás de reator, biometano, CSR, biochar</b></div>
+          <div class="cmpRow"><span>Produtos</span><b>Composto, pavers, tubos, briquete, carvão</b></div>
+          <div class="cmpRow"><span>Empregos / 100 t/dia</span><b>25 a 30 diretos + triagem</b></div>
+          <div class="cmpRow"><span>Vida útil</span><b>Contínua enquanto houver fluxo</b></div>
+          <div class="cmpRow"><span>Passivo pós-encerramento</span><b>Sem massa nova enterrada</b></div>
+          <div class="cmpRow"><span>Resolve o lixão já enterrado?</span><b>Sim — mineração do passivo</b></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:46px">A simulação lado a lado — 340 t/dia</h3>
+    <table>
+      <thead><tr><th>Parâmetro (340 t/dia · ~124 mil t/ano)</th><th>Rota de aterro</th><th>Rota URE RSU</th></tr></thead>
+      <tbody>
+        <tr><td>Massa enviada à célula</td><td>~320 a 330 t/dia</td><td><span class="win">&lt; 17 t/dia</span></td></tr>
+        <tr><td>Massa valorizada</td><td>~10 a 20 t/dia</td><td><span class="win">~323 t/dia</span></td></tr>
+        <tr><td>Energia elétrica</td><td>Variável, dependente da captação de biogás</td><td><span class="win">15 a 19 GWh/ano</span></td></tr>
+        <tr><td>Coprodutos materiais</td><td>Recicláveis triados</td><td><span class="win">55 a 70 mil t/ano</span></td></tr>
+        <tr><td>Empregos diretos</td><td>Ordem de 20 a 30</td><td><span class="win">~95 + ~55 em triagem</span></td></tr>
+        <tr><td>Receita bruta do ativo</td><td>Concentrada no <i>gate fee</i></td><td><span class="win">R$ 44 a 75 mi/ano em quatro linhas</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">Estimativa Strategos para comparação estrutural entre modelos.
+    Números indicativos, não auditados. Não constituem avaliação de nenhum empreendimento específico.</p>
+
+    <div class="card acc" style="margin-top:26px">
+      <h4><span class="dot"></span>A conclusão técnica — e a honesta</h4>
+      <p>O aterro é <b>eficaz</b> naquilo que se propõe — dispor com segurança —, mas é
+      <b>estruturalmente ineficiente</b> como uso de um recurso que contém energia, carbono e materiais.
+      A URE entrega o mesmo resultado legal e ambiental com rendimento de outra ordem de grandeza em todos
+      os indicadores comparados.</p>
+      <p>A consequência é objetiva: <b>construir um aterro regional de 400 t/dia significa comprometer,
+      por trinta anos, uma massa que poderia estar gerando energia, produtos, emprego e arrecadação</b>.
+      A URE ainda demanda uma célula — dimensionada para menos de 5% da massa, obrigação do concessionário,
+      não obra do município.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARRANJOS ===== -->
+<section id="arranjos">
+  <div class="wrap">
+    <div class="eyebrow">04 · O arranjo recomendado</div>
+    <div class="rule"></div>
+    <h2>PMI regional — licitar<br>valorização, não disposição</h2>
+    <p class="lead">Três caminhos são tecnicamente possíveis. Apenas um preserva o controle público da
+    modelagem, garante competição no certame e mantém no território todo o valor gerado.</p>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card"><h4><span class="dot"></span>A · URE integrada a sítio de terceiro</h4>
+        <p>A usina seria implantada dentro de um complexo privado de aterro. Prazo curto, mas subordina a
+        valorização a um ativo de terceiro e a um modelo que se pretende superar.</p></div>
+      <div class="card acc" style="border-width:2px"><h4><span class="dot"></span>B · URE autônoma via PMI regional</h4>
+        <p>O município e o consórcio abrem PMI para uma unidade regional de valorização, contratada por
+        concessão, com célula de rejeito própria dimensionada para menos de 5% da massa. Controle público,
+        competição aberta e captura integral do valor pelo território.</p>
+        <p style="margin-top:10px;color:var(--gold);font-size:13px"><b>Recomendado — dispensa a construção de um aterro convencional</b></p></div>
+      <div class="card"><h4><span class="dot"></span>C · URE privada com contratos diretos</h4>
+        <p>Planta privada contratando massa diretamente com municípios e geradores. Rápida, porém sem
+        garantia de volume e sem a força institucional do arranjo regional.</p></div>
+    </div>
+
+    <div class="card acc" style="margin-top:26px">
+      <h4><span class="dot"></span>Por que o arranjo B</h4>
+      <p>Porque ele responde à pergunta certa. As alternativas A e C partem do pressuposto de que o aterro
+      regional será construído e apenas negociam o que fazer ao lado dele. O arranjo B parte do pressuposto
+      correto: <b>se a valorização resolve o problema com desempenho superior, é a valorização que deve ser
+      licitada</b> — e a disposição final passa a ser componente residual do contrato, não o objeto dele.</p>
+    </div>
+
+    <h3 style="margin-top:44px">Como funciona, na prática</h3>
+    <table>
+      <thead><tr><th>Etapa</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td>1 · O titular é público</td><td>Município ou consórcio abre o chamamento. A titularidade do serviço permanece pública, como determina a PNRS, e a discricionariedade do gestor é preservada</td></tr>
+        <tr><td>2 · O objeto é a valorização</td><td>O edital contrata tratamento com meta de desvio superior a 95%. A célula de rejeito é obrigação acessória do concessionário, com CAPEX e operação privados</td></tr>
+        <tr><td>3 · Estudos sem custo público</td><td>Art. 81, §2º, IV da Lei 14.133/2021: os dispêndios são remunerados somente pelo licitante vencedor, sendo vedada a cobrança de valores do poder público</td></tr>
+        <tr><td>4 · Competição preservada</td><td>A elaboração dos estudos não confere direito de preferência. Qualquer operador capaz de atender à meta pode disputar — o que protege o gestor e melhora o preço</td></tr>
+        <tr><td>5 · O valor fica no território</td><td>Energia, coprodutos, empregos, ISS e valor adicionado gerados no município-sede e partilhados com os consorciados</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:44px">O que o município evita</h3>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card"><h4><span class="dot r"></span>Construir um aterro</h4>
+        <p>Ou contratá-lo por trinta anos — um ativo cuja função é enterrar mais de 90% do que recebe.</p></div>
+      <div class="card"><h4><span class="dot r"></span>O passivo de longo prazo</h4>
+        <p>Célula em expansão contínua, lixiviado por décadas e monitoramento obrigatório após o encerramento.</p></div>
+      <div class="card"><h4><span class="dot r"></span>A amarração contratual</h4>
+        <p>Que retiraria do próximo gestor qualquer margem de decisão sobre valorização.</p></div>
+      <div class="card"><h4><span class="dot r"></span>O custo de oportunidade</h4>
+        <p>Energia, produtos, empregos e arrecadação que a massa enterrada simplesmente não gera.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">O custo de oportunidade de optar pelo aterro</h3>
+    <table>
+      <thead><tr><th>O que se perde (340 t/dia, horizonte de 30 anos)</th><th>Ordem de grandeza</th></tr></thead>
+      <tbody>
+        <tr><td>Massa valorizada não aproveitada</td><td>~3,5 milhões de toneladas enterradas em vez de convertidas</td></tr>
+        <tr><td>Energia não gerada</td><td>450 a 570 GWh ao longo da concessão</td></tr>
+        <tr><td>Coprodutos não produzidos</td><td>1,6 a 2,1 milhões de toneladas de composto, CSR, termoplásticos e recicláveis</td></tr>
+        <tr><td>Empregos formais não criados</td><td>Diferença da ordem de 100 a 130 postos diretos permanentes</td></tr>
+        <tr><td>Base fiscal não constituída</td><td>ISS industrial e valor adicionado sobre a operação de valorização</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:12px">Projeção linear de referência para leitura estratégica.
+    Não constitui modelagem financeira.</p>
+  </div>
+</section>
+
+<!-- ===== ÁREA EXPANDIDA ===== -->
+<section id="area">
+  <div class="wrap">
+    <div class="eyebrow">05 · Área expandida potencial</div>
+    <div class="rule"></div>
+    <h2>Monte o arranjo.<br>Veja a escala se formar.</h2>
+    <p class="lead">Iguatu sozinho não viabiliza a usina — Iguatu a sedia. Selecione os municípios que
+    podem agregar massa e veja a escala, o enquadramento e o simulador responderem.</p>
+
+    <div class="presets">
+      <button type="button" data-preset="min">Só Iguatu</button>
+      <button type="button" data-preset="corraj">CORRAJ</button>
+      <button type="button" data-preset="expandida">Área expandida</button>
+      <button type="button" data-preset="max">Máximo</button>
+    </div>
+
+    <div class="selWrap">
+      <div class="munGrid" id="munGrid"></div>
+      <div class="selSum">
+        <div class="big" id="sTon">—</div>
+        <div class="lbl">TONELADAS POR DIA</div>
+        <div class="row"><span>Municípios aderentes</span><b id="sMun">—</b></div>
+        <div class="row"><span>População atendida</span><b id="sPop">—</b></div>
+        <div class="row"><span>Massa por ano</span><b id="sAno">—</b></div>
+        <div class="row"><span>Enquadramento</span><b id="sTier">—</b></div>
+        <div class="status" id="sStatus"></div>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:18px">Populações e distâncias apresentadas como ordem de grandeza,
+    a partir das estimativas do IBGE (2025) e de referências rodoviárias. Massas estimadas com parâmetros
+    de geração <i>per capita</i> do SNIS/Abrelpe. Os estudos de viabilidade do empreendimento em
+    licenciamento apontam ~436 mil habitantes em até 16 municípios.</p>
+
+    <h3 style="margin-top:44px">Regras de adesão recomendadas</h3>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h4><span class="dot"></span>Piso no CORRAJ</h4>
+        <p>O consórcio assegura o volume-âncora, com cláusula de <i>put-or-pay</i>. Os demais anéis são
+        incrementais.</p></div>
+      <div class="card"><h4><span class="dot"></span>Adesão escalonada</h4>
+        <p>Programada por vencimento contratual — nenhum município precisa romper contrato de destinação
+        vigente.</p></div>
+      <div class="card"><h4><span class="dot"></span>Gate fee decrescente</h4>
+        <p>Quanto mais municípios aderem, menor o custo por tonelada — incentivo econômico direto à adesão.</p></div>
+      <div class="card"><h4><span class="dot"></span>Transbordo acima de 60 km</h4>
+        <p>Saboeiro, Lavras da Mangabeira e o conjunto Ipaumirim–Umari–Baixio demandam estação de
+        transbordo.</p></div>
+      <div class="card"><h4><span class="dot g"></span>Contratos privados paralelos</h4>
+        <p>Resíduo industrial, RSS e lodo contratados diretamente com os geradores, com receita superior.</p></div>
+      <div class="card"><h4><span class="dot g"></span>Granularidade que converte</h4>
+        <p>Cada prefeito enxerga quanto contribui, quanto economiza e quando entra — sem decidir junto com
+        os demais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIMULADOR ===== -->
+<section id="simulador">
+  <div class="wrap">
+    <div class="eyebrow">06 · Simulador de viabilidade</div>
+    <div class="rule"></div>
+    <h2>Mova as variáveis.<br>Veja o projeto responder.</h2>
+    <p class="lead">A massa vem do arranjo montado acima. Ajuste <i>gate fee</i>, preço do carbono e fases
+    tecnológicas para ver receitas, investimento, empregos e efeito fiscal.</p>
+
+    <div class="sim">
+      <div class="panel">
+        <div class="eyebrow" style="margin-bottom:14px">Cenário</div>
+        <div class="scen" role="group" aria-label="Cenários">
+          <button data-scen="90" type="button">A · Iguatu</button>
+          <button data-scen="195" type="button">B · CORRAJ</button>
+          <button data-scen="340" class="on" type="button">C · Expandida</button>
+        </div>
+        <div class="ctrl">
+          <label for="massa">Massa do arranjo <b><span id="vMassa">340</span> t/dia</b></label>
+          <input type="range" id="massa" min="60" max="500" step="5" value="340">
+          <p class="muted" style="margin-top:8px">Sincronizado com o seletor da área expandida.</p>
+        </div>
+        <div class="ctrl">
+          <label for="gate"><i>Gate fee</i> <b>R$ <span id="vGate">170</span>/t</b></label>
+          <input type="range" id="gate" min="120" max="230" step="5" value="170">
+        </div>
+        <div class="ctrl">
+          <label for="carb">Preço do carbono <b>R$ <span id="vCarb">70</span>/tCO₂e</b></label>
+          <input type="range" id="carb" min="30" max="180" step="5" value="70">
+        </div>
+        <div class="toggle">
+          <span>Fase 3 — pirólise e valorização do carbono</span>
+          <button class="sw" id="fase3" aria-pressed="true" aria-label="Ativar fase 3"></button>
+        </div>
+        <p class="muted" style="margin-top:18px">Composição de referência: 52% orgânico, 28% sintético
+        seco, 20% rejeito. Limiar de viabilidade adotado: ~160 t/dia.</p>
+      </div>
+
+      <div class="out">
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="kReceita">—</div><div class="l">RECEITA BRUTA / ANO</div></div>
+          <div class="kpi"><div class="v" id="kCapex">—</div><div class="l">CAPEX PRIVADO</div></div>
+          <div class="kpi"><div class="v" id="kEmp">—</div><div class="l">POSTOS EM REGIME</div></div>
+          <div class="kpi"><div class="v" id="kCO2">—</div><div class="l">tCO₂e / ANO (MRV)</div></div>
+        </div>
+
+        <div class="block">
+          <h4>As duas receitas que pagam a usina</h4>
+          <p class="muted" style="margin:-8px 0 14px">Pilar 1 — <i>gate fee</i> de destinação, que o
+          município já desembolsa hoje de outra forma. Pilar 2 — comercialização dos subprodutos gerados
+          a partir do lixo, que responde por mais da metade do faturamento. Nenhum aporte público.</p>
+          <div class="stack" id="stack" role="img" aria-label="Composição da receita anual"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="block">
+          <h4>Balanço de massa — o que sai da usina</h4>
+          <div id="flows"></div>
+        </div>
+
+        <div class="block">
+          <h4>Efeito para Iguatu e para a região</h4>
+          <div class="grid g3" style="gap:14px">
+            <div><div style="font-family:var(--serif);font-size:27px;color:var(--green)" id="kIss">—</div>
+              <p class="muted">ISS estimado sobre o serviço industrial prestado no município</p></div>
+            <div><div style="font-family:var(--serif);font-size:27px;color:var(--green)" id="kEner">—</div>
+              <p class="muted">Energia gerada por ano — equivalente em domicílios</p></div>
+            <div><div style="font-family:var(--serif);font-size:27px;color:var(--green)" id="kDesvio">—</div>
+              <p class="muted">Massa que deixa de ser enterrada por ano</p></div>
+          </div>
+        </div>
+
+        <p class="disclaim">Faixas indicativas para estruturação comercial, construídas sobre parâmetros de
+        desempenho das rotas e preços de referência de mercado. Não constituem projeção financeira
+        auditada: a modelagem definitiva, com curvas de <i>ramp-up</i>, WACC e sensibilidade, é produto da
+        fase de estudos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RISCOS + ROTA ===== -->
+<section id="rota">
+  <div class="wrap">
+    <div class="eyebrow">07 · Riscos e rota</div>
+    <div class="rule"></div>
+    <h2>Cada risco tem endereço</h2>
+    <div style="margin-top:30px">
+      <details><summary>Massa própria insuficiente</summary>
+        <p>Iguatu isolado fica abaixo do limiar de viabilidade. Dimensionamento por anéis, com o CORRAJ
+        como piso contratado e cláusula de volume-âncora. Iguatu sedia; a região viabiliza.</p></details>
+      <details><summary>Empreendimento de aterro já licenciado</summary>
+        <p>Licença aprovada não é obra contratada nem serviço licitado. Enquanto o município não firmar
+        contrato de destinação de longo prazo, a alternativa de valorização permanece plenamente
+        disponível — e a decisão sobre <i>o que</i> licitar continua sendo do titular.</p></details>
+      <details><summary>Amarração contratual precoce</summary>
+        <p>É o risco mais relevante do projeto e o mais sensível ao tempo: a decisão sobre o objeto a
+        licitar precisa ser tomada <b>antes</b> da contratação de disposição por vinte ou trinta anos.
+        Depois, o custo de reverter torna-se proibitivo.</p></details>
+      <details><summary>Cronograma de 18 meses</summary>
+        <p>Prazo agressivo, viável por três condições: construção modular com equipamentos de linha,
+        tramitação simultânea de licenciamento e estudos, e ausência de intervalos decisórios entre as
+        fases. Atrasos em qualquer uma delas deslocam o marco final proporcionalmente.</p></details>
+      <details><summary>Capacidade fiscal dos municípios</summary>
+        <p><i>Gate fee</i> competitivo frente ao custo regional com transporte, zero CAPEX municipal e, via
+        PMI, nenhum custo nos estudos.</p></details>
+      <details><summary>Sensibilidade hídrica</summary>
+        <p>Lagoa de Iguatu e APA da Lagoa da Bastiana no território. Sítio afastado das faixas de proteção;
+        o processo fechado, sem efluente líquido, é comparativamente mais compatível que disposição em massa.</p></details>
+      <details><summary>Catadores do lixão da CE-282</summary>
+        <p>Integração à triagem da usina, com carteira assinada, EPI e remuneração superior à atual — como
+        condição contratual, resolvendo o problema social que o encerramento do lixão criaria sozinho.</p></details>
+      <details><summary>Offtake dos coprodutos</summary>
+        <p>Cartas de intenção com a indústria moveleira, calçadista e as olarias antes do certame; demanda
+        pública via margem de preferência do art. 26 da Lei 14.133/2021.</p></details>
+    </div>
+
+    <h3 style="margin-top:52px">Dezoito meses — do diagnóstico à operação</h3>
+    <p class="muted" style="margin-top:8px">Cronograma-meta, viável por construção modular, tramitação
+    paralela e decisão sem intervalo. É menos do que leva para licenciar e construir um aterro regional.</p>
+    <div class="tl">
+      <div class="tlItem"><div class="pt">1</div><div><b>Diagnóstico e decisão</b><span>Meses 1–2 · Prefeito e consórcio</span></div></div>
+      <div class="tlItem"><div class="pt">2</div><div><b>Chamamento (PMI)</b><span>Meses 2–3 · Objeto: valorização</span></div></div>
+      <div class="tlItem"><div class="pt">3</div><div><b>Estudos e licença prévia</b><span>Meses 3–7 · Em paralelo, por conta do privado</span></div></div>
+      <div class="tlItem"><div class="pt">4</div><div><b>Licitação</b><span>Meses 7–9 · Certame e contrato</span></div></div>
+      <div class="tlItem"><div class="pt">5</div><div><b>Implantação modular</b><span>Meses 9–18 · Obra, montagem e comissionamento</span></div></div>
+      <div class="tlItem"><div class="pt">6</div><div><b>Operação</b><span>Mês 18 · Com mineração do lixão em paralelo</span></div></div>
+    </div>
+
+    <div class="card acc" style="margin-top:30px">
+      <h4><span class="dot"></span>Por que o prazo importa para o argumento</h4>
+      <p>Dezoito meses é <b>menos do que leva para construir e licenciar um aterro regional</b>. Isso
+      desarma a objeção mais provável do gestor — “mas o aterro sai antes” — e retira a urgência como
+      justificativa para uma decisão inferior.</p>
+    </div>
+
+    <h3 style="margin-top:56px">Com quem falar — apenas duas mesas</h3>
+    <p class="muted" style="margin-top:8px">A interlocução é deliberadamente concentrada. São duas as
+    mesas que detêm, respectivamente, a decisão política e a titularidade do serviço — e é nelas que o
+    projeto avança ou para.</p>
+    <table>
+      <thead><tr><th>Interlocutor</th><th>O que decide</th><th>O que o motiva</th><th>Argumento-âncora</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prefeito de Iguatu</b></td><td>A abertura do chamamento e a orientação política do arranjo regional</td><td>Legado, entrega visível, fim de um problema de trinta anos, emprego e arrecadação sem gasto</td><td>“Iguatu não precisa construir um aterro. Pode sediar a primeira usina de valorização do Centro-Sul — investimento 100% privado, operando em 18 meses, com a fumaça da CE-282 encerrada.”</td></tr>
+        <tr><td><b>Consórcio público de RSU (CORRAJ)</b></td><td>A titularidade regional, o rateio e a adesão dos municípios</td><td>Escala, custo por tonelada, cumprimento de metas e sustentabilidade do consórcio</td><td>“Uma solução regional única que valoriza mais de 95% da massa, com <i>gate fee</i> competitivo, adesão escalonada e zero CAPEX para qualquer município consorciado.”</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:26px;border-color:var(--slate)">
+      <h4><span class="dot"></span>Sobre a concentração da interlocução</h4>
+      <p>Secretarias, procuradoria e órgãos de controle são <b>consultados no curso do processo</b>, não
+      abordados como portas de entrada. Conversas paralelas antes do alinhamento das duas mesas principais
+      fragmentam a decisão, geram versões concorrentes do projeto e alongam o cronograma — que aqui é de
+      dezoito meses e não comporta retrabalho.</p>
+    </div>
+  </section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="eyebrow">Da estratégia à execução</div>
+      <div class="fname" style="margin-top:14px">Fred Ponte</div>
+      <div class="frole">CHIEF STRATEGY OFFICER — STRATEGOS AI CONSULTING</div>
+      <div class="fcontact">fp@strategos.ia.br<br>+55 85 9 8156-5633<br>Fortaleza · Ceará · Brasil</div>
+    </div>
+    <div class="fnote">
+      <b style="color:var(--gold)">DOCUMENTO CONFIDENCIAL</b><br>
+      Material de habilitação comercial — distribuição restrita ao destinatário autorizado.<br><br>
+      Este painel descreve rotas tecnológicas de referência, e não fornecedores. As comparações têm
+      finalidade técnica e não avaliam nenhum empreendimento específico.<br><br>
+      © 2026 Strategos AI Consulting — GEIC
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var el=function(i){return document.getElementById(i);};
+  var fmt=function(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
+  var money=function(v){
+    if(v>=1e9) return 'R$ '+fmt(v/1e9,2)+' <small>bi</small>';
+    if(v>=1e6) return 'R$ '+fmt(v/1e6,1)+' <small>mi</small>';
+    if(v>=1e3) return 'R$ '+fmt(v/1e3,0)+' <small>mil</small>';
+    return 'R$ '+fmt(v,0);
+  };
+
+  /* ---------- área expandida ---------- */
+  var MUNS=[
+    {id:'iguatu',nm:'Iguatu',pop:103000,ton:90,km:0,anel:0,nota:'Sede · polo regional',fixed:true},
+    {id:'acopiara',nm:'Acopiara',pop:52000,ton:41,km:40,anel:1,nota:'Maior massa do CORRAJ'},
+    {id:'jucas',nm:'Jucás',pop:24000,ton:18,km:40,anel:1,nota:'CORRAJ'},
+    {id:'quixelo',nm:'Quixelô',pop:15000,ton:12,km:25,anel:1,nota:'CORRAJ · próximo'},
+    {id:'carius',nm:'Cariús',pop:19000,ton:14,km:55,anel:1,nota:'CORRAJ'},
+    {id:'catarina',nm:'Catarina',pop:19000,ton:14,km:60,anel:1,nota:'CORRAJ'},
+    {id:'saboeiro',nm:'Saboeiro',pop:16000,ton:12,km:75,anel:1,nota:'CORRAJ · requer transbordo'},
+    {id:'ico',nm:'Icó',pop:68000,ton:52,km:45,anel:2,nota:'Segunda maior massa do arranjo'},
+    {id:'varzea',nm:'Várzea Alegre',pop:40000,ton:31,km:45,anel:2,nota:'Polo intermediário'},
+    {id:'lavras',nm:'Lavras da Mangabeira',pop:31000,ton:23,km:60,anel:2,nota:'Avaliar frete'},
+    {id:'cedro',nm:'Cedro',pop:25000,ton:19,km:30,anel:2,nota:'Baixa fricção logística'},
+    {id:'oros',nm:'Orós',pop:22000,ton:17,km:30,anel:2,nota:'Baixa fricção logística'},
+    {id:'piquet',nm:'Piquet Carneiro',pop:15000,ton:11,km:55,anel:2,nota:'Média'},
+    {id:'trio',nm:'Ipaumirim · Umari · Baixio',pop:25000,ton:19,km:75,anel:2,nota:'Transbordo conjunto'},
+    {id:'especiais',nm:'Fluxos especiais',pop:0,ton:60,km:0,anel:3,nota:'RCC, podas, industrial, RSS e lodo',extra:true}
+  ];
+  var sel={};
+  MUNS.forEach(function(m){ sel[m.id]= (m.anel<=2); });
+
+  var munGrid=el('munGrid');
+  MUNS.forEach(function(m){
+    var b=document.createElement('button');
+    b.type='button'; b.className='munBtn'+(m.fixed?' fixed':''); b.dataset.id=m.id;
+    b.setAttribute('aria-pressed', sel[m.id]?'true':'false');
+    b.innerHTML='<span class="nm">'+m.nm+' <em>'+(m.extra?'privado':(m.km?('~'+m.km+' km'):'sede'))+'</em></span>'+
+                '<span class="dt">'+fmt(m.ton)+' t/dia · '+m.nota+'</span>';
+    b.addEventListener('click',function(){
+      if(m.fixed) return;
+      sel[m.id]=!sel[m.id];
+      renderSel();
+    });
+    munGrid.appendChild(b);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(btn){
+    btn.addEventListener('click',function(){
+      var p=btn.dataset.preset;
+      MUNS.forEach(function(m){
+        if(m.fixed){ sel[m.id]=true; return; }
+        if(p==='min') sel[m.id]=false;
+        else if(p==='corraj') sel[m.id]= m.anel===1;
+        else if(p==='expandida') sel[m.id]= m.anel<=2;
+        else sel[m.id]= true;
+      });
+      renderSel();
+    });
+  });
+
+  function renderSel(){
+    var ton=0,pop=0,n=0;
+    MUNS.forEach(function(m){ if(sel[m.id]){ ton+=m.ton; pop+=m.pop; if(m.pop>0) n++; } });
+    Array.prototype.forEach.call(munGrid.children,function(b){
+      var on=sel[b.dataset.id];
+      b.classList.toggle('on',on && !b.classList.contains('fixed'));
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    el('sTon').textContent=fmt(ton);
+    el('sMun').textContent=n;
+    el('sPop').textContent=fmt(Math.round(pop/1000))+' mil';
+    el('sAno').textContent=fmt(Math.round(ton*365/1000))+' mil t';
+    var tier, st;
+    if(ton<160){ tier='Abaixo do limiar'; st='Massa insuficiente para uma URE. Iguatu sedia, mas não viabiliza sozinho — é preciso agregar o CORRAJ.'; }
+    else if(ton<260){ tier='Viável'; st='Acima do limiar. Habilita as rotas biomecânica e de composto, com linha de CSR limitada.'; }
+    else if(ton<400){ tier='Recomendado'; st='Escala de porte médio. Habilita CSR, pirólise e coprodutos de maior valor.'; }
+    else { tier='Ampliado'; st='Escala que absorve fluxos especiais e viabiliza o portfólio completo de coprodutos.'; }
+    el('sTier').textContent=tier;
+    el('sStatus').textContent=st;
+    var sM=el('massa');
+    sM.value=Math.max(+sM.min,Math.min(+sM.max,Math.round(ton/5)*5));
+    render();
+  }
+
+  /* ---------- simulador ---------- */
+  var P={org:.52, kwhOrg:250, precoMWh:350,
+    csr:.16, termo:.09, comp:.19, recic:.06, biochar:.06,
+    pCSR:170, pTermo:550, pComp:200, pRecic:400, pBiochar:1150,
+    co2:1.0, co2Char:2.5, capexRef:134e6, massaRef:400, iss:.03};
+
+  var sM=el('massa'), sG=el('gate'), sC=el('carb'), bF3=el('fase3');
+
+  function calc(m,gate,pc,f3){
+    var ano=m*365, org=m*P.org;
+    var gwh=org*P.kwhOrg*365/1e6;
+    var csr=m*P.csr*365, termo=m*P.termo*365, comp=m*P.comp*365, recic=m*P.recic*365;
+    var biochar=f3? m*P.biochar*365 : 0;
+    var rGate=ano*gate;
+    var rEner=gwh*1000*P.precoMWh;
+    var rProd=csr*P.pCSR + termo*P.pTermo + comp*P.pComp + recic*P.pRecic + biochar*P.pBiochar;
+    var tco2=ano*P.co2 + biochar*P.co2Char;
+    var rCred=tco2*pc;
+    var receita=rGate+rEner+rProd+rCred;
+    var capex=P.capexRef*Math.pow(m/P.massaRef,0.75)*(f3?1.12:1);
+    var dir=Math.round(108*Math.pow(m/400,0.7));
+    var tri=Math.round(60*Math.pow(m/400,0.8));
+    var ind=Math.round((dir+tri)*1.6), indz=Math.round(280*Math.pow(m/400,0.7));
+    return {m:m,ano:ano,gwh:gwh,csr:csr,termo:termo,comp:comp,recic:recic,biochar:biochar,
+      rGate:rGate,rEner:rEner,rProd:rProd,rCred:rCred,receita:receita,capex:capex,tco2:tco2,
+      total:dir+tri+ind+indz, iss:(rGate+rProd)*P.iss, dom:gwh*1000/1.8, desvio:ano*0.95};
+  }
+
+  var REC=[
+    {k:'rGate',nm:'Gate fee de destinação',c:'#C9A861'},
+    {k:'rProd',nm:'Venda de produtos',c:'#C08A55'},
+    {k:'rEner',nm:'Energia e biometano',c:'#8FBF9F'},
+    {k:'rCred',nm:'Créditos de carbono',c:'#8FB8D6'}
+  ];
+  var FLOWS=[
+    {k:'comp',nm:'Composto e fertilizante',un:' t/ano',c:'#8FBF9F'},
+    {k:'csr',nm:'CSR e briquete',un:' t/ano',c:'#C9A861'},
+    {k:'termo',nm:'Termoplásticos',un:' t/ano',c:'#A9B6C9'},
+    {k:'recic',nm:'Recicláveis e metais',un:' t/ano',c:'#6F8FB0'},
+    {k:'biochar',nm:'Carvão sustentável',un:' t/ano',c:'#B08A6B'}
+  ];
+
+  function render(){
+    var m=+sM.value, gate=+sG.value, pc=+sC.value;
+    var f3=bF3.getAttribute('aria-pressed')==='true';
+    el('vMassa').textContent=fmt(m); el('vGate').textContent=fmt(gate); el('vCarb').textContent=fmt(pc);
+
+    var r=calc(m,gate,pc,f3);
+    el('kReceita').innerHTML=money(r.receita);
+    el('kCapex').innerHTML=money(r.capex);
+    el('kEmp').innerHTML=fmt(r.total)+' <small>postos</small>';
+    el('kCO2').innerHTML=fmt(Math.round(r.tco2/1000))+' <small>mil</small>';
+    el('kIss').innerHTML=money(r.iss);
+    el('kEner').innerHTML=fmt(r.gwh,0)+' <small>GWh · ~'+fmt(Math.round(r.dom/100)*100)+' domicílios</small>';
+    el('kDesvio').innerHTML=fmt(Math.round(r.desvio/1000))+' <small>mil t/ano</small>';
+
+    var stack=el('stack'), legend=el('legend');
+    stack.innerHTML=''; legend.innerHTML='';
+    REC.forEach(function(it){
+      var v=r[it.k]; if(v<=0) return;
+      var pct=r.receita? v/r.receita*100:0;
+      var d=document.createElement('div');
+      d.style.width=pct.toFixed(2)+'%'; d.style.background=it.c;
+      d.title=it.nm+' — '+Math.round(pct)+'%';
+      stack.appendChild(d);
+      var li=document.createElement('div');
+      li.innerHTML='<span class="nm"><i style="background:'+it.c+'"></i>'+it.nm+'</span><span class="val">'+money(v)+'</span>';
+      legend.appendChild(li);
+    });
+
+    var flows=el('flows'); flows.innerHTML='';
+    var enerRow=document.createElement('div'); enerRow.className='flowrow';
+    enerRow.innerHTML='<span class="nm">Energia elétrica</span><span class="flowbar">'+
+      '<i style="width:'+Math.min(100,r.gwh/28*100).toFixed(1)+'%;background:#8FBF9F"></i></span>'+
+      '<span class="qt">'+fmt(r.gwh,1)+' GWh/ano</span>';
+    flows.appendChild(enerRow);
+    var maxV=0; FLOWS.forEach(function(f){ if(r[f.k]>maxV) maxV=r[f.k]; });
+    FLOWS.forEach(function(f){
+      var v=r[f.k]; if(v<=0) return;
+      var pct=maxV? v/maxV*100:0;
+      var row=document.createElement('div'); row.className='flowrow';
+      row.innerHTML='<span class="nm">'+f.nm+'</span><span class="flowbar"><i style="width:'+
+        pct.toFixed(1)+'%;background:'+f.c+'"></i></span><span class="qt">'+fmt(Math.round(v))+f.un+'</span>';
+      flows.appendChild(row);
+    });
+    var rej=document.createElement('div'); rej.className='flowrow';
+    rej.innerHTML='<span class="nm" style="color:#93A0B4">Rejeito final à célula</span>'+
+      '<span class="flowbar"><i style="width:5%;background:rgba(248,245,238,.25)"></i></span>'+
+      '<span class="qt" style="color:#93A0B4">&lt; '+fmt(Math.round(r.m*0.05))+' t/dia</span>';
+    flows.appendChild(rej);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.scen button'),function(b){
+      b.classList.toggle('on', Math.abs(+b.dataset.scen-m)<6);
+    });
+  }
+  [sG,sC].forEach(function(s){s.addEventListener('input',render);});
+  sM.addEventListener('input',render);
+  bF3.addEventListener('click',function(){
+    this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true');
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.scen button'),function(b){
+    b.addEventListener('click',function(){sM.value=b.dataset.scen;render();});
+  });
+
+  var links=Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var y=window.scrollY+110,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  window.addEventListener('scroll',spy,{passive:true}); spy();
+
+  renderSel();
+})();
+</script>
+</body>
+</html>
